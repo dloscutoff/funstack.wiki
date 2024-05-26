@@ -151,7 +151,7 @@ Given a Number, return that number plus one. Given a Character, return the chara
 ## Indices
 *Arity: 1*
 
-Given a List, return a list of the valid indices into that list. Same as [From0](#from0) composed with [Length][#length].
+Given a List, return a list of the valid indices into that list. Same as [From0](#from0) composed with [Length](#length).
 - Scalar -> convert to singleton List
 
 ## Init
