@@ -6,12 +6,15 @@ Given a Number, return the absolute value of the number.
 - List -> map over elements
 
 ## All
+
 *Arity: 1*
 
 Given a List, return 1 if all elements are truthy, 0 otherwise.
 - Scalar -> convert to singleton List
 
 **Caution:** An infinite list will loop forever without returning a value if all its elements are truthy.
+
+**Alias:** All?
 
 ## Any
 *Arity: 1*
@@ -20,6 +23,8 @@ Given a List, return 1 if at least one element is truthy, 0 otherwise.
 - Scalar -> convert to singleton List
 
 **Caution:** An infinite list will loop forever without returning a value if all its elements are falsey.
+
+**Alias:** Any?
 
 ## At
 
@@ -166,6 +171,8 @@ Given a List, return a list containing all but its last element. If the argument
 Given a List, return a list of all its prefixes from shortest (empty) to longest (the full list).
 - Scalar -> convert to singleton List
 
+**Alias:** Prefixes
+
 ## Interleave
 
 ## Last
@@ -217,6 +224,10 @@ Given a List, return its length.
 ## Positive
 
 ## Pow
+
+## Prefixes
+
+See [Inits](#inits).
 
 ## Product
 
