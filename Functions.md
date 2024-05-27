@@ -397,12 +397,12 @@ Given a List, return a list of the indices of truthy values in that list.
 ## UniformDepth
 *Arity: 1*
 
-Given a value, return its depth, assuming that list arguments have a uniform depth:
+Given a value, return its depth, assuming that the depth is uniform:
 - The depth of a Scalar is 0.
 - The depth of an empty List is 1.
 - The depth of a nonempty List is 1 plus the depth of its first element.
 
-See also [Depth](#depth), which works for non-uniformly nested lists but does not work with infinite lists.
+See also [Depth](#depth), which works on non-uniformly nested lists but does not work on infinite lists.
 
 ## Unique
 
