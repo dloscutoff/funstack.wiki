@@ -65,10 +65,10 @@ Given a Number, return that number minus one. Given a Character, return the char
 
 Given a value, return its depth:
 - The depth of a Scalar is 0.
-- The depth of an empty List is 0.
+- The depth of an empty List is 1.
 - The depth of a nonempty List is 1 plus the maximum of the depths of its elements.
 
-**Caution:** An infinite list (or a list that contains any infinite lists) will loop forever without returning a value. Compare [RectDepth](#rectdepth).
+**Caution:** An infinite list (or a list that contains any infinite lists) will loop forever without returning a value. See [UniformDepth](#uniformdepth) for a similar function that works on infinite lists.
 
 ## Double
 *Arity: 1*
@@ -80,6 +80,10 @@ Given a Number, return that number times two.
 ## Drop
 
 ## Equal
+
+## Falsey
+
+See [Not](#not).
 
 ## Flatten
 *Arity: 1*
@@ -196,32 +200,85 @@ Given a List, return its length.
 ## LessEqual
 
 ## Lines
+*Arity: 1*
+
+Given a String, convert to a list of lines by removing a trailing newline (if present) and splitting on newlines. Given a List of Strings, join on newlines and add a trailing newline.
+- List of anything else -> convert each element to String
+- Number -> convert to String
+- Character -> convert to single-character String
 
 ## Minus
 
 ## Mod
 
+## Mod2
+
+See [Parity](#parity).
+
 ## Neg
+*Arity: 1*
+
+Given a Number, return the number negated.
+- Character -> convert to Number
+- List -> map over elements
 
 ## Negative
+*Arity: 1*
+
+Given a Number, return 1 if it is less than zero, 0 otherwise.
+- Character -> convert to Number
+- List -> map over elements
+
+**Alias:** Negative?
 
 ## Not
+*Arity: 1*
+
+Given any value, return 1 if it is falsey, 0 otherwise.
+
+See also [Zero](#zero), which is equivalent on Scalars but maps over Lists.
+
+**Aliases:** Falsey, Falsey?
 
 ## NotEqual
 
 ## NotSame
 
 ## Nub
+*Arity: 1*
+
+Given a List, return a list containing its unique elements. Preserves order.
+- Scalar -> convert to singleton List
+
+**Aliases:** Unique, Uniquify
+
+## Odd
+
+See [Parity](#parity).
 
 ## Pair
 
 ## Parity
+*Arity: 1*
+
+Given a Number, return 1 if it is odd, 0 if it is even.
+- Character -> convert to Number
+- List -> map over elements
+
+**Aliases:** Mod2, Odd, Odd?
 
 ## Partition
 
 ## Plus
 
 ## Positive
+*Arity: 1*
+
+Given a Number, return 1 if it is greater than zero, 0 otherwise.
+- Character -> convert to Number
+- List -> map over elements
+
+**Alias:** Positive?
 
 ## Pow
 
@@ -230,36 +287,96 @@ Given a List, return its length.
 See [Inits](#inits).
 
 ## Product
+*Arity: 1*
+
+Given a List of Numbers, return its product.
+- Nested List -> flatten
+- List containing Characters -> convert to Numbers
+- Scalar -> convert to singleton List
 
 ## Quartet
 
 ## Range
 
-## RectDepth
-
 ## Repeat
 
 ## Reverse
+*Arity: 1*
+
+Given a List, return its reverse.
+- Scalar -> convert to singleton List
+
+**Caution:** An infinite list will loop forever without returning a value.
 
 ## Rotate
 
 ## Same
 
 ## Show
+*Arity: 1*
+
+Given a value, return a String that represents its type and contents:
+- A Number is shown as its digits; negative numbers have a leading minus sign.
+- A Character is shown wrapped in single quotes. Some characters use escape syntax; see [the Haskell docs](https://hackage.haskell.org/package/base-4.20.0.0/docs/Prelude.html#t:Char) for details.
+- A String (List of Characters) is shown wrapped in double quotes. Characters use the same escape syntax as above.
+- All other Lists are shown wrapped in square brackets, with each element recursively shown and separated by commas.
 
 ## Sign
+*Arity: 1*
+
+Given a Number, return 1 if it is greater than zero, -1 if it is less than zero, or 0 if it is zero.
+- Character -> convert to Number
+- List -> map over elements
 
 ## Sort
+*Arity: 1*
+
+Given a List, return the elements sorted. Characters sort before Numbers, which sort before Lists; Lists are compared to each other lexicographically.
+- Scalar -> convert to singleton List
+
+**Caution:** An infinite list will loop forever without returning a value.
 
 ## Square
+*Arity: 1*
+
+Given a Number, return its product with itself.
+- Character -> convert to Number
+- List -> map over elements
 
 ## Stringify
+*Arity: 1*
+
+Given a value, return a String that represents its contents:
+- A Number is passed to [Show](#show).
+- A Character is converted to a single-character string.
+- A String is left unchanged.
+- Any other List is passed to [Show](#show).
+
+## Suffixes
+
+See [Tails](#tails).
 
 ## Sum
+*Arity: 1*
+
+Given a List of Numbers, return its sum.
+- Nested List -> flatten
+- List containing Characters -> convert to Numbers
+- Scalar -> convert to singleton List
 
 ## Tail
+*Arity: 1*
+
+Given a List, return a list containing all but its first element. If the argument is empty, return an empty list.
+- Scalar -> convert to singleton List
 
 ## Tails
+*Arity: 1*
+
+Given a List, return a list of all its suffixes from longest (the full list) to shortest (empty).
+- Scalar -> convert to singleton List
+
+**Alias:** Suffixes
 
 ## Take
 
@@ -272,9 +389,37 @@ See [Inits](#inits).
 ## Trio
 
 ## TruthyIndices
+*Arity: 1*
+
+Given a List, return a list of the indices of truthy values in that list.
+- Scalar -> convert to singleton List
+
+## UniformDepth
+*Arity: 1*
+
+Given a value, return its depth, assuming that list arguments have a uniform depth:
+- The depth of a Scalar is 0.
+- The depth of an empty List is 1.
+- The depth of a nonempty List is 1 plus the depth of its first element.
+
+See also [Depth](#depth), which works for non-uniformly nested lists but does not work with infinite lists.
+
+## Unique
+
+See [Nub](#nub).
 
 ## Windows
 
 ## Wrap
+*Arity: 1*
+
+Given a value, wrap it in a singleton list.
 
 ## Zero
+*Arity: 1*
+
+Given a Number, return 1 if it is equal to zero, 0 otherwise.
+- Character -> convert to Number
+- List -> map over elements
+
+**Alias:** Zero?
