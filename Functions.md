@@ -294,6 +294,8 @@ Given a List of Numbers, return its product.
 - List containing Characters -> convert to Numbers
 - Scalar -> convert to singleton List
 
+**Caution:** An infinite list will loop forever without returning a value.
+
 ## Quartet
 
 ## Range
@@ -363,6 +365,8 @@ Given a List of Numbers, return its sum.
 - Nested List -> flatten
 - List containing Characters -> convert to Numbers
 - Scalar -> convert to singleton List
+
+**Caution:** An infinite list will loop forever without returning a value.
 
 ## Tail
 *Arity: 1*
