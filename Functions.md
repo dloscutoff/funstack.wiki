@@ -5,7 +5,7 @@ Given a Number, return the absolute value of the number.
 - Character -> convert to Number
 - List -> map over elements
 
-## All
+## All?
 
 *Arity: 1*
 
@@ -14,9 +14,9 @@ Given a List, return 1 if all elements are truthy, 0 otherwise.
 
 **Caution:** An infinite list will loop forever without returning a value if all its elements are truthy.
 
-**Alias:** All?
+**Alias:** All
 
-## Any
+## Any?
 *Arity: 1*
 
 Given a List, return 1 if at least one element is truthy, 0 otherwise.
@@ -24,7 +24,7 @@ Given a List, return 1 if at least one element is truthy, 0 otherwise.
 
 **Caution:** An infinite list will loop forever without returning a value if all its elements are falsey.
 
-**Alias:** Any?
+**Alias:** Any
 
 ## At
 
@@ -81,7 +81,7 @@ Given a Number, return that number times two.
 
 ## Equal
 
-## Falsey
+## Falsey?
 
 See [Not](#not).
 
@@ -222,14 +222,14 @@ Given a Number, return the number negated.
 - Character -> convert to Number
 - List -> map over elements
 
-## Negative
+## Negative?
 *Arity: 1*
 
 Given a Number, return 1 if it is less than zero, 0 otherwise.
 - Character -> convert to Number
 - List -> map over elements
 
-**Alias:** Negative?
+**Alias:** Negative
 
 ## Not
 *Arity: 1*
@@ -238,7 +238,7 @@ Given any value, return 1 if it is falsey, 0 otherwise.
 
 See also [Zero](#zero), which is equivalent on Scalars but maps over Lists.
 
-**Aliases:** Falsey, Falsey?
+**Aliases:** Falsey?, Falsey
 
 ## NotEqual
 
@@ -252,7 +252,7 @@ Given a List, return a list containing its unique elements. Preserves order.
 
 **Aliases:** Unique, Uniquify
 
-## Odd
+## Odd?
 
 See [Parity](#parity).
 
@@ -265,20 +265,20 @@ Given a Number, return 1 if it is odd, 0 if it is even.
 - Character -> convert to Number
 - List -> map over elements
 
-**Aliases:** Mod2, Odd, Odd?
+**Aliases:** Mod2, Odd?, Odd
 
 ## Partition
 
 ## Plus
 
-## Positive
+## Positive?
 *Arity: 1*
 
 Given a Number, return 1 if it is greater than zero, 0 otherwise.
 - Character -> convert to Number
 - List -> map over elements
 
-**Alias:** Positive?
+**Alias:** Positive
 
 ## Pow
 
@@ -419,11 +419,11 @@ See [Nub](#nub).
 
 Given a value, wrap it in a singleton list.
 
-## Zero
+## Zero?
 *Arity: 1*
 
 Given a Number, return 1 if it is equal to zero, 0 otherwise.
 - Character -> convert to Number
 - List -> map over elements
 
-**Alias:** Zero?
+**Alias:** Zero
