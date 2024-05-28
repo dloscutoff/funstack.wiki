@@ -303,7 +303,7 @@ Given a List of Numbers, return its product.
 ## Read
 *Arity: 1*
 
-Given a String, return the value when it is parsed as a literal.
+Given a String, return the value when it is parsed as a literal (opposite of [Show](#show)).
 - Other values -> convert to String (note that this makes Read a no-op for Numbers and non-string Lists, but *not* a no-op for Characters)
 
 **Caution:** A string that does not represent a literal value will crash the program.
@@ -325,7 +325,7 @@ Given a List, return its reverse.
 ## Show
 *Arity: 1*
 
-Given a value, return a String that represents its type and contents:
+Given a value, return a String that represents its type and contents (opposite of [Read](#read)):
 - A Number is shown as its digits; negative numbers have a leading minus sign.
 - A Character is shown wrapped in single quotes. Some characters use escape syntax; see [the Haskell docs](https://hackage.haskell.org/package/base-4.20.0.0/docs/Prelude.html#t:Char) for details.
 - A String (List of Characters) is shown wrapped in double quotes. Characters use the same escape syntax as above.
