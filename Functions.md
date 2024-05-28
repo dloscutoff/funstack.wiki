@@ -300,6 +300,14 @@ Given a List of Numbers, return its product.
 
 ## Range
 
+## Read
+*Arity: 1*
+
+Given a String, return the value when it is parsed as a literal.
+- Other values -> convert to String (note that this makes Read a no-op for Numbers and non-string Lists, but *not* a no-op for Characters)
+
+**Caution:** A string that does not represent a literal value will crash the program.
+
 ## Repeat
 
 ## Reverse
